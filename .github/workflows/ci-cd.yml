@@ -46,42 +46,4 @@ jobs:
           path: dist/
           retention-days: 7
 
-  # =========================================================================
-  # 2. CD Stage: Deploy to GitHub Pages (Automated upon push to main/master)
-  # =========================================================================
-  deploy:
-    name: 🚀 Deploy to GitHub Pages
-    needs: ci
-    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
-      - name: 🌐 Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: 📦 Download Build Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-artifacts
-          path: dist
-
-      - name: 📤 Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-      - name: 🚀 Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+  
